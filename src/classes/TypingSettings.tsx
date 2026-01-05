@@ -47,7 +47,7 @@ export const defaultTypingSettings: TypingSettings = {
   inverted: false,
   capslockWarning: true,
   fastRestart: {
-    enabled: false,
-    key: "ESCAPE",
+    enabled: true,
+    key: "Escape",
   },
 };

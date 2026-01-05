@@ -62,18 +62,17 @@ const TextsComponent = ({ settings, restartRef }: TextsProps) => {
 
     const clampedIndex = Math.min(activeLetterIndex, word.length - 1);
     const isAfterLastLetter = activeLetterIndex >= word.length;
-    const letterEl = isAfterLastLetter ? word[word.length - 1] : word[clampedIndex];
+    const baseEl = word[clampedIndex];
+    if (!baseEl || !baseEl.isConnected) return;
 
-    if (!letterEl || !letterEl.isConnected) return;
-
-    const letterRect = letterEl.getBoundingClientRect();
+    const rect = baseEl.getBoundingClientRect();
     const parentRect = container.getBoundingClientRect();
 
     const x = isAfterLastLetter
-      ? letterRect.right - parentRect.left
-      : letterRect.left - parentRect.left;
+      ? rect.left - parentRect.left + rect.width
+      : rect.left - parentRect.left;
 
-    const y = letterRect.top - parentRect.top;
+    const y = rect.top - parentRect.top;
 
     setCaret({ x, y });
     caretViewScroll(y, container);

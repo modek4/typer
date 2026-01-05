@@ -1,4 +1,4 @@
-import { TypingSettings, defaultTypingSettings } from "../classes/TypingSettings";
+import { TypingSettings, defaultTypingSettings } from "../../classes/TypingSettings";
 
 type SettingsComponentProps = {
   settings: TypingSettings;

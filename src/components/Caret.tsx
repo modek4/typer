@@ -25,7 +25,6 @@ const CaretComponent = ({
       const idle = performance.now() - lastInputTime.current > 1400;
       setVisible(idle ? (v) => !v : true);
     }, 500);
-
     return () => clearInterval(interval);
   }, [lastInputTime]);
 
@@ -38,7 +37,7 @@ const CaretComponent = ({
         backgroundColor: settings.color,
         opacity: visible ? 1 : 0,
         transform: `translate3d(${x}px, ${y}px, 0)`,
-        transition: "transform 120ms cubic-bezier(.22,.61,.36,1)",
+        transition: "transform 120ms linear, opacity 200ms ease-in-out",
       }}
     />
   );

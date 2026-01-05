@@ -33,16 +33,18 @@ export const useTypingListener = (
   return lastInputTime;
 };
 
-export const useRestartListener = () => {
+export const useRestartListener = (getSettings: () => TypingSettings) => {
   const restartRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") restartRef.current?.();
+      const settings = getSettings();
+      if (!settings.fastRestart.enabled) return;
+      if (e.key.toLowerCase() === settings.fastRestart.key.toLowerCase()) restartRef.current?.();
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, []);
+  }, [getSettings]);
 
   return restartRef;
 };
