@@ -1,4 +1,4 @@
-import { TypingSettings } from "../classes/TypingSettings ";
+import { TypingSettings } from "../classes/TypingSettings";
 
 const DIACRITIC_MAP: Record<string, string> = {
   ą: "a",

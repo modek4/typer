@@ -1,13 +1,10 @@
 import { normalizeChar } from "../utilities/normalizeChar";
-import { TypingSettings } from "./TypingSettings ";
+import { TypingSettings } from "./TypingSettings";
 
 export type LetterStatus = "correct" | "incorrect" | "pending";
 
 export class Letter {
-  constructor(
-    public char: string,
-    public status: LetterStatus = "pending"
-  ) {}
+  constructor(public char: string, public status: LetterStatus = "pending") {}
 
   check(input: string, settings: TypingSettings): Letter {
     const expected = normalizeChar(this.char, settings);

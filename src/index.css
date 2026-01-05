@@ -1,8 +1,31 @@
 @import "tailwindcss";
 
-:root {
+html.theme-light {
   --bg-color: #f0efeb;
   --text-color: #333533;
+  --border-color: #cccccc;
+  --correct-color: #4bb543;
+  --incorrect-color: #ff4c4c;
+  --pending-color: #8a8a8a;
+  --highlight-color: #d3d3d3;
+}
+
+html.theme-dark {
+  --bg-color: #1e1e1e;
+  --text-color: #ffffff;
+  --border-color: #444444;
+  --correct-color: #4bb543;
+  --incorrect-color: #ff4c4c;
+  --pending-color: #c0c0c0;
+  --highlight-color: #333533;
+}
+
+body,
+html {
+  @apply w-full h-full;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
 }
 
 * {
@@ -21,16 +44,24 @@
 }
 
 .letter.correct {
-  @apply text-green-500;
+  color: var(--correct-color);
   transition: color 0.05s;
 }
 .letter.incorrect {
-  @apply text-red-500;
+  color: var(--incorrect-color);
   transition: color 0.05s;
 }
 .letter.pending {
-  @apply text-gray-800;
+  color: var(--pending-color);
   transition: color 0.05s;
+}
+
+.about {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out,
+    border-color 0.3s ease-in-out;
 }
 
 .dock-outer {
@@ -90,4 +121,15 @@
   font-size: 0.75rem;
   color: var(--text-color);
   transform: translateX(-50%);
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
 }

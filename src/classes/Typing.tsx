@@ -4,7 +4,7 @@ import { isInputElementFocused, focusInputElement } from "../utilities/inputElem
 import backspace from "../utilities/backspace";
 import space from "../utilities/space";
 import letterKey from "../utilities/letterKey";
-import { TypingSettings } from "./TypingSettings ";
+import { TypingSettings } from "./TypingSettings";
 
 export type TypeState = {
   words: Word[];

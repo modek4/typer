@@ -7,23 +7,17 @@ export type TypingSettings = {
   time: number;
   words: number;
   file: string;
-  cursor: {
+  caret: {
     style: "block" | "underline" | "bar";
-    blink: boolean;
+    height: number;
+    color: string;
   };
   font: {
     size: number;
     family: string;
   };
   highlight: "letters" | "words" | "none";
-  colors: {
-    background: string;
-    text: string;
-    correct: string;
-    incorrect: string;
-    highlight: string;
-    cursor: string;
-  };
+  inverted: boolean;
   capslockWarning: boolean;
   fastRestart: {
     enabled: boolean;
@@ -40,23 +34,17 @@ export const defaultTypingSettings: TypingSettings = {
   time: 60,
   words: 100,
   file: "polish_10k",
-  cursor: {
+  caret: {
     style: "bar",
-    blink: true,
+    height: 1.5,
+    color: "#800080",
   },
   font: {
-    size: 14,
+    size: 2,
     family: "Times New Roman",
   },
   highlight: "letters",
-  colors: {
-    background: "#F0EFEB",
-    text: "#333533",
-    correct: "#4BB543",
-    incorrect: "#FF4C4C",
-    highlight: "#D3D3D3",
-    cursor: "#333533",
-  },
+  inverted: false,
   capslockWarning: true,
   fastRestart: {
     enabled: false,

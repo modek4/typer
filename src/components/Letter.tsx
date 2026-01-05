@@ -12,17 +12,14 @@ const LetterComponent = ({
   return (
     <span
       ref={registerRef}
-      className={`
-        text-3xl
-        ${active ? "text-stone-500" : ""}
-        ${
-          letter.status === "correct"
-            ? "text-green-500"
-            : letter.status === "incorrect"
-            ? "text-red-500"
-            : "text-neutral-400"
-        }
-      `}>
+      className={[
+        "letter",
+        active && "pending",
+        letter.status === "correct" && "correct",
+        letter.status === "incorrect" && "incorrect",
+      ]
+        .filter(Boolean)
+        .join(" ")}>
       {letter.char}
     </span>
   );

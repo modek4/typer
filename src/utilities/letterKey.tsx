@@ -1,5 +1,5 @@
 import { TypeState } from "../classes/Typing";
-import { TypingSettings } from "../classes/TypingSettings ";
+import { TypingSettings } from "../classes/TypingSettings";
 
 const letterKey = (state: TypeState, e: KeyboardEvent, settings: TypingSettings): TypeState => {
   const { words, activeWordIndex, activeLetterIndex, charsTyped, errors } = state;
