@@ -1,0 +1,51 @@
+import { keysToTrack } from "../schemas/keysToTrack";
+import { Word } from "./Word";
+import { isInputElementFocused, focusInputElement } from "../utilities/inputElement";
+import backspace from "../utilities/backspace";
+import space from "../utilities/space";
+import letterKey from "../utilities/letterKey";
+import { TypingSettings } from "./TypingSettings ";
+
+export type TypeState = {
+  words: Word[];
+  activeWordIndex: number;
+  activeLetterIndex: number;
+  startedAt: number | null;
+  charsTyped: number;
+  errors: number;
+};
+
+export class Typing {
+  static initialState(): TypeState {
+    return {
+      words: [],
+      activeWordIndex: 0,
+      activeLetterIndex: 0,
+      startedAt: null,
+      charsTyped: 0,
+      errors: 0,
+    };
+  }
+
+  static handleKey(e: KeyboardEvent, state: TypeState, settings: TypingSettings): TypeState {
+    if (!isInputElementFocused()) focusInputElement(true);
+    if (!keysToTrack.has(e.code)) return state;
+    const isChar = e.key.length === 1;
+    const isBackspace = e.code === "Backspace";
+    const isSpace = e.code === "Space" || e.key === " " || e.code === "Enter";
+    if (!isChar && !isBackspace && !isSpace) return state;
+    const startedAt = state.startedAt ?? performance.now();
+    let next = state;
+    if (isBackspace) {
+      next = backspace(state, e);
+    } else if (isSpace) {
+      next = space(state, e);
+    } else {
+      next = letterKey(state, e, settings);
+    }
+    return {
+      ...next,
+      startedAt,
+    };
+  }
+}
