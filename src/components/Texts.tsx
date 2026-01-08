@@ -1,6 +1,6 @@
 import { RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import WordComponent from "./Word";
-import CaretComponent from "./Caret";
+import CaretComponent from "./Visual/Caret";
 import caretViewScroll from "../utilities/caretViewScroll";
 import { Word } from "../classes/Word";
 import { Letter } from "../classes/Letter";

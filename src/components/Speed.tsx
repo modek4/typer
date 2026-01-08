@@ -46,9 +46,9 @@ const SpeedComponent = ({ state, unit = TypingSpeedUnits.WPM }: SpeedComponentPr
   };
 
   return (
-    <div className="mt-4 text-sm text-gray-400 flex gap-4 w-full justify-between max-w-7/12">
+    <div className="mt-4 text-sm text-(--pending-color) flex gap-4 w-full justify-between max-w-7/12">
       <div>Accuracy: {accuracyRounded}%</div>
-      <div>Time: {Math.floor(elapsedMs / 1000)}s</div>
+      <div>{Math.floor(elapsedMs / 1000)}s</div>
       <div className="cursor-pointer select-none" onClick={changeUnit} title="Click to change unit">
         {TypingSpeedUnits.LABEL[currentUnit]}: {value}
       </div>

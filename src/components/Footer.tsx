@@ -12,15 +12,27 @@ const FooterComponent = () => {
         <p className="font-mono text-gray-500 text-sm">
           {year}
           {" © "}
-          <a href="https://modek4.com" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://modek4.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Modek4's website">
             Modek4
           </a>
           {" ▪ "}
-          <a href="https://github.com/modek4" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://github.com/modek4"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Modek4 on GitHub">
             GitHub
           </a>
           {" ▪ "}
-          <a href="#" rel="noopener noreferrer" onClick={() => setIsAboutOpen(true)}>
+          <a
+            href="#"
+            rel="noopener noreferrer"
+            onClick={() => setIsAboutOpen(true)}
+            title="About Typer">
             About
           </a>
         </p>

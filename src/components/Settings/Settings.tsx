@@ -1,4 +1,5 @@
 import { TypingSettings, defaultTypingSettings } from "../../classes/TypingSettings";
+import { CheckboxComponent } from "./Checkbox";
 
 type SettingsComponentProps = {
   settings: TypingSettings;
@@ -15,46 +16,32 @@ const SettingsComponent = ({
   };
 
   return (
-    <ul className="flex flex-row gap-2 items-center my-4">
-      <li>
-        <button
-          onClick={() => toggle("monkeyType")}
-          className={`px-3 py-1 rounded text-sm border
-            ${
-              settings.monkeyType
-                ? "bg-purple-600 border-purple-600"
-                : "border-gray-600 text-gray-400"
-            }`}>
-          Monkeytype
-        </button>
-      </li>
-
-      <li>
-        <button
-          onClick={() => toggle("capitals")}
-          className={`px-3 py-1 rounded text-sm border
-            ${
-              settings.capitals
-                ? "bg-purple-600 border-purple-600"
-                : "border-gray-600 text-gray-400"
-            }`}>
-          Capitals
-        </button>
-      </li>
-
-      <li>
-        <button
-          onClick={() => toggle("punctuation")}
-          className={`px-3 py-1 rounded text-sm border
-            ${
-              settings.punctuation
-                ? "bg-purple-600 border-purple-600"
-                : "border-gray-600 text-gray-400"
-            }`}>
-          Punctuation
-        </button>
-      </li>
-    </ul>
+    <div className="flex flex-wrap items-center justify-center gap-4 w-full p-5!">
+      <CheckboxComponent
+        label="Monkeytype"
+        text="Enable or disable Monkeytype mode"
+        checked={settings.monkeyType}
+        onChange={() => toggle("monkeyType")}
+      />
+      <CheckboxComponent
+        label="Capitals"
+        text="Include capital letters in the typing test"
+        checked={settings.capitals}
+        onChange={() => toggle("capitals")}
+      />
+      <CheckboxComponent
+        label="Punctuation"
+        text="Include punctuation marks in the typing test"
+        checked={settings.punctuation}
+        onChange={() => toggle("punctuation")}
+      />
+      <CheckboxComponent
+        label="Numerical"
+        text="Include numbers in the typing test"
+        checked={settings.numerical}
+        onChange={() => toggle("numerical")}
+      />
+    </div>
   );
 };
 

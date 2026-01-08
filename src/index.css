@@ -8,6 +8,8 @@ html.theme-light {
   --incorrect-color: #ff4c4c;
   --pending-color: #8a8a8a;
   --highlight-color: #d3d3d3;
+  --surface-background: #f1f1ee;
+  --surface-hover: #e6e6e6;
 }
 
 html.theme-dark {
@@ -18,6 +20,8 @@ html.theme-dark {
   --incorrect-color: #ff4c4c;
   --pending-color: #c0c0c0;
   --highlight-color: #333533;
+  --surface-background: #222121;
+  --surface-hover: #313131;
 }
 
 body,
