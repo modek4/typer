@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import TextsComponent from "../features/typing/components/TextsComponent";
 import TextareaComponent from "../features/typing/components/TextareaComponent";
 import Dock from "../features/dock/DockComponent";
@@ -16,15 +16,13 @@ const App = () => {
     const stored = sessionStorage.getItem("typingSettings");
     return stored ? loadSettings(stored) : defaultTypingSettings;
   });
+
   const settingsRef = useRef(settings);
-  const getSettings = () => settingsRef.current;
+  const getSettings = useCallback(() => settingsRef.current, []);
   const restartRef = useRestartListener(getSettings);
 
   useEffect(() => {
     settingsRef.current = settings;
-  }, [settings]);
-
-  useEffect(() => {
     saveSettings(settings);
   }, [settings]);
 
@@ -32,23 +30,23 @@ const App = () => {
     applyTheme(settings.inverted);
   }, [settings.inverted]);
 
-  const updateSettings = (next: Partial<typeof settings>) => {
-    setSettings((prev) => {
-      const updated = { ...prev, ...next };
-      return updated;
-    });
-  };
+  const updateSettings = useCallback((patch: Partial<TypingSettings>) => {
+    setSettings((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const restart = () => restartRef.current?.();
+  const toggleInvert = () => setSettings((prev) => ({ ...prev, inverted: !prev.inverted }));
 
   const items = [
     {
       icon: <VscRefresh size={18} />,
       label: `Restart ${settings.fastRestart.enabled ? `(${settings.fastRestart.key})` : ""}`,
-      onClick: () => restartRef.current?.(),
+      onClick: restart,
     },
     {
       icon: <VscColorMode size={18} />,
       label: "Invert",
-      onClick: () => setSettings((prev: TypingSettings) => ({ ...prev, inverted: !prev.inverted })),
+      onClick: toggleInvert,
     },
     {
       icon: <VscSettingsGear size={18} />,
@@ -59,7 +57,7 @@ const App = () => {
   ];
 
   return (
-    <div className="w-full justify-center flex flex-col items-center min-h-dvh">
+    <div className="w-full min-h-dvh flex flex-col items-center justify-center">
       <Dock items={items} panelHeight={68} baseItemSize={50} magnification={70} />
       <TextareaComponent />
       <TextsComponent settings={settings} restartRef={restartRef} />
