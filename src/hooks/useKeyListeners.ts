@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Typing } from "../domain/Typing";
 import { TypeState } from "../domain/Typing";
 import { TypingSettings } from "../domain/TypingSettings";
@@ -10,6 +10,7 @@ export const useTypingListener = (
   getSettings: () => TypingSettings
 ) => {
   const lastInputTime = useRef<number>(0);
+  const [capsLock, setCapsLock] = useState(false);
 
   useEffect(() => {
     if (!enabled) return;
@@ -21,6 +22,7 @@ export const useTypingListener = (
       if (document.activeElement !== inputElement) {
         inputElement.focus();
       }
+      setCapsLock(e.getModifierState("CapsLock"));
 
       lastInputTime.current = performance.now();
       setState((prev) => Typing.handleKey(e, prev, getSettings()));
@@ -30,7 +32,7 @@ export const useTypingListener = (
     return () => window.removeEventListener("keydown", handler);
   }, [enabled, setState, getSettings]);
 
-  return lastInputTime;
+  return { lastInputTime, capsLock };
 };
 
 export const useRestartListener = (getSettings: () => TypingSettings) => {

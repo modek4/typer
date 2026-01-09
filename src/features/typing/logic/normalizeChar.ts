@@ -24,8 +24,8 @@ const DIACRITIC_MAP: Record<string, string> = {
 export const normalizeChar = (char: string, settings: TypingSettings): string => {
   const InterpunctionRegex = /[.,/#!$%^&*;:{}=\-_`~()]/g;
   let normalized = char;
-  if (settings.capitals == false) normalized = normalized.toLowerCase();
-  if (settings.punctuation == false) normalized = normalized.replace(InterpunctionRegex, "");
-  if (settings.monkeyType == true) normalized = DIACRITIC_MAP[normalized] ?? normalized;
+  if (settings.capitals.enabled == false) normalized = normalized.toLowerCase();
+  if (settings.punctuation.enabled == false) normalized = normalized.replace(InterpunctionRegex, "");
+  if (settings.monkeyType.enabled == true) normalized = DIACRITIC_MAP[normalized] ?? normalized;
   return normalized ? normalized : char;
 };

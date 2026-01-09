@@ -47,11 +47,12 @@ const DockComponent = ({
             className={item.className}
             mouseX={mouseX}
             spring={spring}
+            popover={item.popover}
             distance={distance}
             magnification={magnification}
             baseItemSize={baseItemSize}>
             <IconComponent>{item.icon}</IconComponent>
-            <LabelComponent>{item.label}</LabelComponent>
+            {!item.popover && <LabelComponent>{item.label}</LabelComponent>}
           </ItemComponent>
         ))}
       </motion.div>

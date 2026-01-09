@@ -1,10 +1,22 @@
 import { z } from "zod";
 
 export const typingSettingsSchema = z.object({
-  monkeyType: z.boolean(),
-  capitals: z.boolean(),
-  punctuation: z.boolean(),
-  numerical: z.boolean(),
+  monkeyType: z.object({
+    enabled: z.boolean(),
+  }),
+  capitals: z.object({
+    enabled: z.boolean(),
+  }),
+  punctuation: z.object({
+    enabled: z.boolean(),
+    commaInsertionRate: z.number().min(0).max(1),
+    sentenceEndingRate: z.number().min(0).max(1),
+  }),
+  numerical: z.object({
+    enabled: z.boolean(),
+    numberInsertionRate: z.number().min(0).max(1),
+    lengthRange: z.tuple([z.number().int().positive(), z.number().int().positive()]),
+  }),
 
   mode: z.enum(["time", "words", "file"]),
   time: z.number().int().positive(),

@@ -1,9 +1,10 @@
 import { TypingSettings, defaultTypingSettings } from "../../../domain/TypingSettings";
 import CheckboxComponent from "../components/CheckboxComponent";
+import { toggle } from "../logic/toggleCheckbox";
 
 type SettingsComponentProps = {
   settings: TypingSettings;
-  onChange: (next: Partial<SettingsComponentProps["settings"]>) => void;
+  onChange: (changes: Partial<TypingSettings>) => void;
 };
 
 const SettingsComponent = ({
@@ -11,36 +12,35 @@ const SettingsComponent = ({
   onChange,
 }: SettingsComponentProps) => {
   if (!settings) return null;
-  const toggle = (key: keyof SettingsComponentProps["settings"]) => {
-    onChange({ [key]: !settings[key] });
-  };
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4 w-full p-5!">
+    <div className="flex flex-wrap items-center justify-start gap-4 p-5! min-w-100">
       <CheckboxComponent
         label="Monkeytype"
         text="Enable or disable Monkeytype mode"
-        checked={settings.monkeyType}
-        onChange={() => toggle("monkeyType")}
+        checked={settings.monkeyType.enabled}
+        onChange={() => toggle("monkeyType", settings, onChange)}
       />
       <CheckboxComponent
         label="Capitals"
         text="Include capital letters in the typing test"
-        checked={settings.capitals}
-        onChange={() => toggle("capitals")}
+        checked={settings.capitals.enabled}
+        disabled={settings.punctuation.enabled === false}
+        onChange={() => toggle("capitals", settings, onChange)}
       />
       <CheckboxComponent
         label="Punctuation"
         text="Include punctuation marks in the typing test"
-        checked={settings.punctuation}
-        onChange={() => toggle("punctuation")}
+        checked={settings.punctuation.enabled}
+        onChange={() => toggle("punctuation", settings, onChange)}
       />
       <CheckboxComponent
         label="Numerical"
         text="Include numbers in the typing test"
-        checked={settings.numerical}
-        onChange={() => toggle("numerical")}
+        checked={settings.numerical.enabled}
+        onChange={() => toggle("numerical", settings, onChange)}
       />
+      <hr className="w-full border-(--border-color)" />
     </div>
   );
 };

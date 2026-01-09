@@ -32,6 +32,13 @@ const App = () => {
     applyTheme(settings.inverted);
   }, [settings.inverted]);
 
+  const updateSettings = (next: Partial<typeof settings>) => {
+    setSettings((prev) => {
+      const updated = { ...prev, ...next };
+      return updated;
+    });
+  };
+
   const items = [
     {
       icon: <VscRefresh size={18} />,
@@ -43,20 +50,17 @@ const App = () => {
       label: "Invert",
       onClick: () => setSettings((prev: TypingSettings) => ({ ...prev, inverted: !prev.inverted })),
     },
-    { icon: <VscSettingsGear size={18} />, label: "Settings", onClick: () => alert("Settings!") },
+    {
+      icon: <VscSettingsGear size={18} />,
+      label: "Settings",
+      onClick: () => {},
+      popover: <SettingsComponent settings={settings} onChange={updateSettings} />,
+    },
   ];
-
-  const updateSettings = (next: Partial<typeof settings>) => {
-    setSettings((prev) => {
-      const updated = { ...prev, ...next };
-      return updated;
-    });
-  };
 
   return (
     <div className="w-full justify-center flex flex-col items-center min-h-dvh">
       <Dock items={items} panelHeight={68} baseItemSize={50} magnification={70} />
-      <SettingsComponent settings={settings} onChange={updateSettings} />
       <TextareaComponent />
       <TextsComponent settings={settings} restartRef={restartRef} />
       <FooterComponent />

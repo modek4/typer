@@ -6,6 +6,7 @@ type DockItemData = {
     label: ReactNode;
     onClick: () => void;
     className?: string;
+    popover?: ReactNode;
 };
 
 export type DockProps = {
@@ -21,24 +22,25 @@ export type DockProps = {
 
 export type DockItemProps = {
     className?: string;
-    children: React.ReactNode;
+    children: ReactNode;
     onClick?: () => void;
     mouseX: MotionValue<number>;
     spring: SpringOptions;
     distance: number;
     baseItemSize: number;
     magnification: number;
+    popover?: ReactNode;
 };
 
 
 export type DockLabelProps = {
     className?: string;
-    children: React.ReactNode;
+    children: ReactNode;
     isHovered?: MotionValue<number>;
 };
 
 export type DockIconProps = {
     className?: string;
-    children: React.ReactNode;
+    children: ReactNode;
     isHovered?: MotionValue<number>;
 };

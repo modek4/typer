@@ -2,12 +2,27 @@ export type TypingMode = "time" | "words" | "file";
 export type HighlightMode = "letters" | "words" | "none";
 export type CaretStyle = "block" | "underline" | "bar";
 
-export interface TypingSettings {
-  monkeyType: boolean;
-  capitals: boolean;
-  punctuation: boolean;
-  numerical: boolean;
+export const sentenceEndings = [".", "!", "?"];
+export const commas = [","];
+export const numbers = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
+export interface TypingSettings {
+  monkeyType: {
+    enabled: boolean;
+  };
+  capitals: {
+    enabled: boolean;
+  };
+  punctuation: {
+    enabled: boolean;
+    commaInsertionRate: number;
+    sentenceEndingRate: number;
+  };
+  numerical: {
+    enabled: boolean;
+    numberInsertionRate: number;
+    lengthRange: [number, number];
+  };
   mode: TypingMode;
   time: number;
   words: number;
@@ -39,10 +54,22 @@ export interface TypingSettings {
 }
 
 export const defaultTypingSettings: Readonly<TypingSettings> = {
-  monkeyType: true,
-  capitals: false,
-  punctuation: false,
-  numerical: false,
+  monkeyType: {
+    enabled: false,
+  },
+  capitals: {
+    enabled: false,
+  },
+  punctuation: {
+    enabled: false,
+    commaInsertionRate: 0.12,
+    sentenceEndingRate: 0.08,
+  },
+  numerical: {
+    enabled: false,
+    numberInsertionRate: 0.15,
+    lengthRange: [1, 3],
+  },
   mode: "time",
   time: 60,
   words: 100,
