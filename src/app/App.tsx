@@ -10,13 +10,13 @@ import { defaultTypingSettings, TypingSettings } from "../domain/TypingSettings"
 import { VscColorMode, VscRefresh, VscSettingsGear } from "react-icons/vsc";
 import { applyTheme } from "../logic/theme/applyTheme";
 import { useRestartListener } from "../hooks/useKeyListeners";
+import { TYPING_SPEED_UNITS } from "../domain/TypingSpeedUnit";
 
 const App = () => {
   const [settings, setSettings] = useState<TypingSettings>(() => {
     const stored = sessionStorage.getItem("typingSettings");
     return stored ? loadSettings(stored) : defaultTypingSettings;
   });
-
   const settingsRef = useRef(settings);
   const getSettings = useCallback(() => settingsRef.current, []);
   const restartRef = useRestartListener(getSettings);
@@ -36,6 +36,16 @@ const App = () => {
 
   const restart = () => restartRef.current?.();
   const toggleInvert = () => setSettings((prev) => ({ ...prev, inverted: !prev.inverted }));
+
+  const changeUnit = () => {
+    setSettings((prev) => {
+      const index = TYPING_SPEED_UNITS.indexOf(prev.unit);
+      return {
+        ...prev,
+        unit: TYPING_SPEED_UNITS[(index + 1) % TYPING_SPEED_UNITS.length],
+      };
+    });
+  };
 
   const items = [
     {
@@ -60,7 +70,7 @@ const App = () => {
     <div className="w-full min-h-dvh flex flex-col items-center justify-center">
       <Dock items={items} panelHeight={68} baseItemSize={50} magnification={70} />
       <TextareaComponent />
-      <TextsComponent settings={settings} restartRef={restartRef} />
+      <TextsComponent settings={settings} restartRef={restartRef} onRestart={restart} onChangeUnit={changeUnit}  />
       <FooterComponent />
     </div>
   );

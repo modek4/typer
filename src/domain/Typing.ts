@@ -5,25 +5,33 @@ import backspace from "../logic/input/handleBackspace";
 import space from "../logic/input/handleSpace";
 import letterKey from "../logic/input/letterKey";
 import { TypingSettings } from "./TypingSettings";
+import { TypingSpeedUnit } from "./TypingSpeedUnit";
 
 export type TypeState = {
+  startedAt: number | null;
+  finishedAt: number | null;
+  elapsedMs: number;
   words: Word[];
   activeWordIndex: number;
   activeLetterIndex: number;
-  startedAt: number | null;
+  typingSpeeds?: Record<TypingSpeedUnit, number>;
   charsTyped: number;
   errors: number;
+  accuracy: number;
 };
 
 export class Typing {
   static initialState(): TypeState {
     return {
+      startedAt: null,
+      finishedAt: null,
+      elapsedMs: 0,
       words: [],
       activeWordIndex: 0,
       activeLetterIndex: 0,
-      startedAt: null,
       charsTyped: 0,
       errors: 0,
+      accuracy: 100,
     };
   }
 

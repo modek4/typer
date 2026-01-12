@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TYPING_SPEED_UNITS } from "../../domain/TypingSpeedUnit";
 
 export const typingSettingsSchema = z.object({
   monkeyType: z.object({
@@ -21,6 +22,7 @@ export const typingSettingsSchema = z.object({
   mode: z.enum(["time", "words", "file"]),
   time: z.number().int().positive(),
   words: z.number().int().positive(),
+  unit: z.enum(TYPING_SPEED_UNITS),
   file: z.object({
     name: z.string(),
     language: z.string(),

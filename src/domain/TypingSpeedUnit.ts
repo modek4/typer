@@ -1,11 +1,17 @@
 import { TypeState } from "./Typing"
 
-export const TYPING_SPEED_UNITS = ["wpm", "cpm", "wps", "cps", "wph"] as const;
+export const TYPING_SPEED_UNITS = ["wpm", "cpm", "wps", "cps", "wph"];
 export type TypingSpeedUnit = typeof TYPING_SPEED_UNITS[number];
 
-export type SpeedProps = {
+export type TimerProps = {
   state: TypeState;
   initialUnit?: TypingSpeedUnit;
+  maxTimeSec: number;
+};
+
+export type TypingSpeedInput = {
+  chars: number;
+  elapsedMs: number;
 };
 
 export const TypingSpeedLabels: Record<TypingSpeedUnit, string> = {
@@ -16,10 +22,10 @@ export const TypingSpeedLabels: Record<TypingSpeedUnit, string> = {
   wph: "WPH",
 };
 
-export const isTypingSpeedUnit = (value: unknown): value is TypingSpeedUnit =>
-  typeof value === "string" && TYPING_SPEED_UNITS.includes(value as TypingSpeedUnit);
-
-export const parseTypingSpeedUnit = (
-  value: unknown,
-  fallback: TypingSpeedUnit = "wpm"
-): TypingSpeedUnit => (isTypingSpeedUnit(value) ? value : fallback);
+export const TypingSpeedAbbreviations: Record<TypingSpeedUnit, string> = {
+  wpm: "Words per Minute",
+  cpm: "Characters per Minute",
+  wps: "Words per Second",
+  cps: "Characters per Second",
+  wph: "Words per Hour",
+};

@@ -1,3 +1,5 @@
+import { TypingSpeedUnit } from "./TypingSpeedUnit";
+
 export type TypingMode = "time" | "words" | "file";
 export type HighlightMode = "letters" | "words" | "none";
 export type CaretStyle = "block" | "underline" | "bar";
@@ -26,7 +28,7 @@ export interface TypingSettings {
   mode: TypingMode;
   time: number;
   words: number;
-
+  unit: TypingSpeedUnit;
   file: {
     name: string;
     language: string;
@@ -71,8 +73,9 @@ export const defaultTypingSettings: Readonly<TypingSettings> = {
     lengthRange: [1, 3],
   },
   mode: "time",
-  time: 60,
+  time: 15,
   words: 100,
+  unit: "wpm",
   file: { name: "10k", language: "pl" },
   caret: { style: "bar", height: 1.5, color: "#800080" },
   font: { size: 2, family: "Times New Roman" },

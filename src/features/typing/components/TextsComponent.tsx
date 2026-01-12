@@ -1,44 +1,47 @@
 import { useRef } from "react";
 import WordComponent from "./WordComponent";
-import CaretComponent from "./CaretComponent";
-import SpeedComponent from "./SpeedComponent";
+import TimerComponent from "../../timer/components/TimerComponent";
+import SummaryComponent from "../../summary/components/SummaryComponent";
 import { useTypingListener } from "../../../hooks/useKeyListeners";
 import { TextsProps } from "../../../domain/Texts";
 import { useTypingSession } from "../hooks/useTypingSession";
-import { useCaret } from "../hooks/useCaret";
 
-const TextsComponent = ({ settings, restartRef }: TextsProps) => {
-  const { state, setState, settingsRef, loading } = useTypingSession({ settings, restartRef });
+const TextsComponent = ({ settings, restartRef, onRestart, onChangeUnit }: TextsProps) => {
+  const { state, setState, settingsRef, loading, showSummary } = useTypingSession({
+    settings,
+    restartRef,
+  });
 
   const { activeWordIndex, activeLetterIndex, words } = state;
 
   const containerRef = useRef<HTMLDivElement>(null);
   const letterRefs = useRef<HTMLSpanElement[][]>([]);
 
-  const caret = useCaret(
-    containerRef,
-    letterRefs,
-    activeWordIndex,
-    activeLetterIndex,
-    words.length
-  );
-
   const registerLetterRef = (w: number, l: number, el: HTMLSpanElement | null) => {
     if (!letterRefs.current[w]) letterRefs.current[w] = [];
-    if (el) letterRefs.current[w][l] = el;
+    letterRefs.current[w][l] = el!;
   };
 
-  const typingEnabled = words.length > 0;
-  const { lastInputTime, capsLock } = useTypingListener(
+  const typingEnabled = words.length > 0 && !showSummary;
+  const { capsLock } = useTypingListener(
     typingEnabled,
     setState,
     () => settingsRef.current
   );
   if (loading) return null;
 
+  const handleSummaryClose = () => {
+    onRestart?.();
+  };
+
   return (
     <>
-      <SpeedComponent state={state} />
+      <TimerComponent
+        state={state}
+        maxTimeSec={settings.time}
+        unit={settings.unit}
+        onChangeUnit={onChangeUnit ?? (() => {})}
+      />
       <div
         ref={containerRef}
         style={{ fontSize: `${settings.font.size}em` }}
@@ -53,12 +56,9 @@ const TextsComponent = ({ settings, restartRef }: TextsProps) => {
             registerLetterRef={registerLetterRef}
           />
         ))}
-        <CaretComponent
-          x={caret.x}
-          y={caret.y}
-          settings={settings.caret}
-          lastInputTime={lastInputTime}
-        />
+        {showSummary && (
+          <SummaryComponent state={state} settings={settings} onClose={handleSummaryClose} />
+        )}
         {capsLock && (
           <div className="fixed top-2 right-2 bg-(--incorrect-color) text-(--background-color) px-2! py-1! rounded-md shadow-md select-none">
             Caps Lock
