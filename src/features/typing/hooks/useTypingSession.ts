@@ -122,16 +122,6 @@ export function useTypingSession({ settings, restartRef }: TextsProps) {
     return () => clearInterval(id);
   }, [state.startedAt, state.charsTyped, state.errors]);
 
-  // const changeUnit = () => {
-  //   setState((s) => {
-  //     const index = TYPING_SPEED_UNITS.indexOf(s.unit);
-  //     return {
-  //       ...s,
-  //       unit: TYPING_SPEED_UNITS[(index + 1) % TYPING_SPEED_UNITS.length],
-  //     };
-  //   });
-  // };
-
   return {
     state,
     setState,

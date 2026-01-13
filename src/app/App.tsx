@@ -70,7 +70,12 @@ const App = () => {
     <div className="w-full min-h-dvh flex flex-col items-center justify-center">
       <Dock items={items} panelHeight={68} baseItemSize={50} magnification={70} />
       <TextareaComponent />
-      <TextsComponent settings={settings} restartRef={restartRef} onRestart={restart} onChangeUnit={changeUnit}  />
+      <TextsComponent
+        settings={settings}
+        restartRef={restartRef}
+        onRestart={restart}
+        onChangeUnit={changeUnit}
+      />
       <FooterComponent />
     </div>
   );

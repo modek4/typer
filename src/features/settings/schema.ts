@@ -30,8 +30,13 @@ export const typingSettingsSchema = z.object({
 
   caret: z.object({
     style: z.enum(["block", "underline", "bar"]),
-    height: z.number().positive(),
     color: z.string(),
+    size: z.object({
+      height: z.number().positive(),
+      width: z.number().positive(),
+      offsetX: z.number(),
+      offsetY: z.number(),
+    }),
   }),
 
   font: z.object({

@@ -2,6 +2,7 @@ import { useRef } from "react";
 import WordComponent from "./WordComponent";
 import TimerComponent from "../../timer/components/TimerComponent";
 import SummaryComponent from "../../summary/components/SummaryComponent";
+import CaretComponent from "../../caret/components/CaretComponent";
 import { useTypingListener } from "../../../hooks/useKeyListeners";
 import { TextsProps } from "../../../domain/Texts";
 import { useTypingSession } from "../hooks/useTypingSession";
@@ -23,11 +24,7 @@ const TextsComponent = ({ settings, restartRef, onRestart, onChangeUnit }: Texts
   };
 
   const typingEnabled = words.length > 0 && !showSummary;
-  const { capsLock } = useTypingListener(
-    typingEnabled,
-    setState,
-    () => settingsRef.current
-  );
+  const { capsLock } = useTypingListener(typingEnabled, setState, () => settingsRef.current);
   if (loading) return null;
 
   const handleSummaryClose = () => {
@@ -63,6 +60,15 @@ const TextsComponent = ({ settings, restartRef, onRestart, onChangeUnit }: Texts
           <div className="fixed top-2 right-2 bg-(--incorrect-color) text-(--background-color) px-2! py-1! rounded-md shadow-md select-none">
             Caps Lock
           </div>
+        )}
+        {typingEnabled && (
+          <CaretComponent
+            containerRef={containerRef}
+            letterRefs={letterRefs}
+            activeWordIndex={activeWordIndex}
+            activeLetterIndex={activeLetterIndex}
+            settings={settings}
+          />
         )}
       </div>
     </>

@@ -1,41 +1,66 @@
-import { RefObject, useRef, MutableRefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { CaretProps } from "../../../domain/Caret";
 
-export function useCaret(
-    caretRef: RefObject<HTMLDivElement | null>,
-    containerRef: RefObject<HTMLDivElement | null>,
-    letterRefs: MutableRefObject<HTMLSpanElement[][]>
-) {
-    const lastPos = useRef({ x: 0, y: 0 });
+const useCaret = ({
+    containerRef,
+    letterRefs,
+    activeWordIndex,
+    activeLetterIndex,
+    settings,
+}: CaretProps) => {
+    const caretRef = useRef<HTMLDivElement | null>(null);
+    const [isTyping, setIsTyping] = useState(false);
 
-    const moveCaret = (wordIndex: number, letterIndex: number) => {
-        const caret = caretRef.current;
-        const container = containerRef.current;
-        const letters = letterRefs.current[wordIndex];
+    const offsetX = (settings?.caret.size.offsetX ?? 0) * 16;
+    const offsetY = (settings?.caret.size.offsetY ?? 0) * 16;
 
-        if (!caret || !container || !letters || letters.length === 0) return;
+    useEffect(() => {
+        setIsTyping(true);
 
-        const clampedIndex = Math.min(letterIndex, letters.length - 1);
-        const baseEl = letters[clampedIndex];
+        const timeout = setTimeout(() => {
+            setIsTyping(false);
+        }, 500);
 
-        if (!baseEl || !baseEl.isConnected) return;
+        return () => clearTimeout(timeout);
+    }, [activeWordIndex, activeLetterIndex]);
 
-        const rect = baseEl.getBoundingClientRect();
-        const parent = container.getBoundingClientRect();
+    useLayoutEffect(() => {
+        const containerEl = containerRef.current;
+        const caretEl = caretRef.current;
+        const wordLetters = letterRefs.current[activeWordIndex];
 
-        const isAfterLast = letterIndex >= letters.length;
+        if (!containerEl || !caretEl || !wordLetters || wordLetters.length === 0) return;
 
-        const x = isAfterLast
-            ? rect.left - parent.left + baseEl.offsetWidth
-            : rect.left - parent.left;
+        let letterEl = wordLetters[activeLetterIndex];
+        const lastIndex = wordLetters.length - 1;
+        let isAtEnd = false;
 
-        const y = rect.top - parent.top;
+        if (!letterEl) {
+            if (activeLetterIndex >= wordLetters.length) {
+                letterEl = wordLetters[lastIndex];
+                isAtEnd = true;
+            } else if (activeLetterIndex > 0) {
+                letterEl = wordLetters[activeLetterIndex - 1];
+                isAtEnd = true;
+            } else {
+                caretEl.style.opacity = "0";
+                return;
+            }
+        }
 
-        requestAnimationFrame(() => {
-            caret.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-        });
+        const letterRect = letterEl.getBoundingClientRect();
+        const containerRect = containerEl.getBoundingClientRect();
 
-        lastPos.current = { x, y };
-    };
+        const y = letterRect.top - containerRect.top + offsetY;
+        let x = letterRect.left - containerRect.left + offsetX;
+        if (isAtEnd)
+            x += letterRect.width;
 
-    return { moveCaret };
+        caretEl.style.opacity = "1";
+        caretEl.style.transform = `translate(${x}px, ${y}px)`;
+    }, [activeWordIndex, activeLetterIndex, containerRef, letterRefs, offsetX, offsetY]);
+
+    return { caretRef, isTyping };
 }
+
+export default useCaret;

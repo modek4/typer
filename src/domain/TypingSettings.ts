@@ -7,6 +7,7 @@ export type CaretStyle = "block" | "underline" | "bar";
 export const sentenceEndings = [".", "!", "?"];
 export const commas = [","];
 export const numbers = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+export const timeOptions = [5, 10, 15, 25, 40, 60, 90];
 
 export interface TypingSettings {
   monkeyType: {
@@ -36,8 +37,8 @@ export interface TypingSettings {
 
   caret: {
     style: CaretStyle;
-    height: number;
     color: string;
+    size: { height: number; width: number; offsetX: number; offsetY: number };
   };
 
   font: {
@@ -77,7 +78,7 @@ export const defaultTypingSettings: Readonly<TypingSettings> = {
   words: 100,
   unit: "wpm",
   file: { name: "10k", language: "pl" },
-  caret: { style: "bar", height: 1.5, color: "#800080" },
+  caret: { style: "bar", size: { height: 1.5, width: 2, offsetX: -0.1, offsetY: 0 }, color: "" },
   font: { size: 2, family: "Times New Roman" },
   highlight: "letters",
   inverted: false,

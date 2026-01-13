@@ -1,6 +1,8 @@
 import { TypingSettings, defaultTypingSettings } from "../../../domain/TypingSettings";
 import CheckboxComponent from "../components/CheckboxComponent";
+import RangeComponent from "./RangeComponent";
 import { toggle } from "../logic/toggleCheckbox";
+import { changeTime } from "../logic/changeTime";
 
 type SettingsComponentProps = {
   settings: TypingSettings;
@@ -15,6 +17,11 @@ const SettingsComponent = ({
 
   return (
     <div className="flex flex-wrap items-center justify-start gap-4 p-5! min-w-100">
+      <RangeComponent
+        settings={settings.time}
+        onChange={(newIndex) => changeTime(newIndex, settings, onChange)}
+      />
+      <hr className="w-full border-(--border-color)" />
       <CheckboxComponent
         label="Monkeytype"
         text="Enable or disable Monkeytype mode"
@@ -40,7 +47,6 @@ const SettingsComponent = ({
         checked={settings.numerical.enabled}
         onChange={() => toggle("numerical", settings, onChange)}
       />
-      <hr className="w-full border-(--border-color)" />
     </div>
   );
 };

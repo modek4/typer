@@ -127,6 +127,16 @@ html {
   transform: translateX(-50%);
 }
 
+.caret {
+  position: absolute;
+  pointer-events: none;
+  animation: blink 1s step-start infinite;
+}
+
+.caret-typing {
+  animation: none !important;
+}
+
 @keyframes blink {
   0%,
   50% {

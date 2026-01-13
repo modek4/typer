@@ -1,23 +1,35 @@
-import { forwardRef } from "react";
-import { CaretSettings } from "../../../domain/Caret";
+import { CaretProps } from "../../../domain/Caret";
+import useCaret from "../hooks/useCaret";
 
-const CaretComponent = forwardRef<HTMLDivElement, { settings: CaretSettings }>(
-  ({ settings }, ref) => {
-    return (
-      <div
-        ref={ref}
-        className="absolute pointer-events-none"
-        style={{
-          width: settings.style === "block" ? "0.6em" : "2px",
-          height: `${settings.height}em`,
-          backgroundColor: settings.color,
-          transform: "translate3d(0, 0, 0)",
-          transition: "transform 40ms linear",
-          willChange: "transform",
-        }}
-      />
-    );
-  }
-);
+const CaretComponent = ({
+  containerRef,
+  letterRefs,
+  activeWordIndex,
+  activeLetterIndex,
+  settings,
+}: CaretProps) => {
+  const { caretRef, isTyping } = useCaret({
+    containerRef,
+    letterRefs,
+    activeWordIndex,
+    activeLetterIndex,
+    settings,
+  });
+  const caretColor = settings?.caret.color || "var(--text-color)";
+  const caretHeight = settings?.caret.size.height || 1.5;
+  const caretWidth = settings?.caret.size.width || 2;
+  return (
+    <div
+      ref={caretRef}
+      className={`caret ${isTyping ? "caret-typing" : ""}`}
+      style={{
+        width: `${caretWidth}px`,
+        height: `${caretHeight}em`,
+        backgroundColor: caretColor,
+        transition: "transform 100ms cubic-bezier(0.25, 0.1, 0.25, 1)",
+      }}
+    />
+  );
+};
 
 export default CaretComponent;
