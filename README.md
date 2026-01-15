@@ -23,6 +23,7 @@ Typer is a web application for practicing fast typing. It allows users to train 
 
 ## Project Structure
 
+```
 src/
 ├─ app/        # Main App component and general hooks
 ├─ classes/    # Classes modeling domain objects (Word, Letter, Typing)
@@ -38,3 +39,4 @@ src/
 ├─ index.css   # Global styles
 ├─ main.tsx    # Application entry point
 └─ vite-env.d.ts # Vite environment definitions
+```
