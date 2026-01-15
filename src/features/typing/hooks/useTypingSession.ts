@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Typing, TypeState } from "../../../domain/Typing";
-import { loadWords } from "../../../services/textLoader";
-import { TextsProps } from "../../../domain/Texts";
-import { TypingSpeedUnit, TYPING_SPEED_UNITS } from "../../../domain/TypingSpeedUnit";
+import { Typing, TypeState } from "../../../classes/Typing";
+import { loadWords } from "../texts/textLoader";
+import { TextsProps } from "../../../types/Texts";
+import { TypingSpeedUnit, TYPING_SPEED_UNITS } from "../../../types/TypingSpeedUnit";
 import { calculateTypingSpeed } from "../../timer/logic/calculateTypingSpeed";
 
 export function useTypingSession({ settings, restartRef }: TextsProps) {

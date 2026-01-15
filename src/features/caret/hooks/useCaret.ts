@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { CaretProps } from "../../../domain/Caret";
+import { CaretComponentProps } from "../../../types/Caret";
 
 const useCaret = ({
     containerRef,
@@ -7,7 +7,7 @@ const useCaret = ({
     activeWordIndex,
     activeLetterIndex,
     settings,
-}: CaretProps) => {
+}: CaretComponentProps) => {
     const caretRef = useRef<HTMLDivElement | null>(null);
     const [isTyping, setIsTyping] = useState(false);
 

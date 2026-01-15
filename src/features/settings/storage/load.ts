@@ -1,5 +1,5 @@
 import { storedSettingsSchema } from "./storage";
-import { TypingSettings, defaultTypingSettings } from "../../../domain/TypingSettings";
+import { TypingSettings, defaultTypingSettings } from "../../../types/TypingSettings";
 
 export const loadSettings = (value: string): TypingSettings => {
   try {

@@ -1,4 +1,4 @@
-import { TypingSpeedUnit, TypingSpeedInput } from "../../../domain/TypingSpeedUnit";
+import { TypingSpeedUnit, TypingSpeedInput } from "../../../types/TypingSpeedUnit";
 
 export const calculateTypingSpeed = (
     unit: TypingSpeedUnit,

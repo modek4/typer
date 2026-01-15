@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TYPING_SPEED_UNITS } from "../../domain/TypingSpeedUnit";
+import { TYPING_SPEED_UNITS } from "../../types/TypingSpeedUnit";
 
 export const typingSettingsSchema = z.object({
   monkeyType: z.object({

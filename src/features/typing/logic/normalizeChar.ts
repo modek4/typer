@@ -1,4 +1,4 @@
-import { TypingSettings } from "../../../domain/TypingSettings";
+import { TypingSettings } from "../../../types/TypingSettings";
 
 const DIACRITIC_MAP: Record<string, string> = {
   ą: "a",

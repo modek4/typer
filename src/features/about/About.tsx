@@ -1,4 +1,6 @@
-const AboutComponent = ({ onClose }: { onClose: () => void }) => {
+import { AboutComponentProps } from "../../types/About";
+
+const AboutComponent = ({ onClose }: AboutComponentProps) => {
   const handleClose = () => {
     onClose();
   };
@@ -12,15 +14,15 @@ const AboutComponent = ({ onClose }: { onClose: () => void }) => {
           <div className="flex flex-col justify-center">
             <p className="font-bold text-center">About this project</p>
             <p className="text-sm text-justify">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore temporibus, ducimus
-              ullam, pariatur, ratione ut et itaque maxime consequuntur numquam minima. Error culpa
-              dignissimos, voluptates ea nobis inventore veniam repellendus.
+              Typer is an application designed for practicing fast keyboard typing. It lets you
+              train in different modes, with various texts and customizable settings, helping you
+              improve your typing speed and accuracy in a natural, realistic environment.
             </p>
             <hr className="my-2" />
             <p className="text-sm text-justify">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore temporibus, ducimus
-              ullam, pariatur, ratione ut et itaque maxime consequuntur numquam minima. Error culpa
-              dignissimos, voluptates ea nobis inventore veniam repellendus.
+              Typer to aplikacja do trenowania szybkiego pisania na klawiaturze. Pozwala ćwiczyć w
+              różnych trybach, z różnymi tekstami i ustawieniami, dzięki czemu użytkownik może
+              zwiększać swoją szybkość i dokładność pisania w naturalnym środowisku.
             </p>
           </div>
           <div className="relative cursor-pointer p-20" onClick={handleClose}>

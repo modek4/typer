@@ -1,4 +1,4 @@
-import { TypingSettings, timeOptions } from "../../../domain/TypingSettings";
+import { TypingSettings, timeOptions } from "../../../types/TypingSettings";
 
 export const changeTime = (
     newIndex: number,
