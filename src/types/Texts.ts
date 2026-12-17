@@ -13,6 +13,7 @@ export type TextsProps = {
 export type TextsLogicProps = {
     state: TypeState;
     loading: boolean;
+    loadFailed: boolean;
     showSummary: boolean;
     activeWordIndex: number;
     activeLetterIndex: number;

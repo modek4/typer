@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useCallback, useRef } from "react";
 import { TextsLogicProps, TextsProps } from "../../../types/Texts";
 import { useTypingListener } from "../hooks/useTypingListener";
 import { useTypingSession } from "./useTypingSession";
@@ -7,7 +7,7 @@ import { typingEnabledLogic } from "../logic/typingEnabled";
 import { registerLetterRefLogic } from "../logic/registerLetter";
 
 export const useTexts = ({ settings, restartRef, onRestart }: TextsProps): TextsLogicProps => {
-    const { state, setState, settingsRef, loading, showSummary } = useTypingSession({
+    const { state, setState, settingsRef, loading, loadFailed, showSummary } = useTypingSession({
         settings,
         restartRef,
     });
@@ -16,16 +16,21 @@ export const useTexts = ({ settings, restartRef, onRestart }: TextsProps): Texts
     const containerRef = useRef<HTMLDivElement>(null);
     const letterRefs = useRef<HTMLSpanElement[][]>([]);
 
-    const registerLetterRef = (w: number, l: number, el: HTMLSpanElement | null) => registerLetterRefLogic(letterRefs.current, w, l, el);
+    const registerLetterRef = useCallback(
+        (w: number, l: number, el: HTMLSpanElement | null) => registerLetterRefLogic(letterRefs.current, w, l, el),
+        []
+    );
+    const getSettings = useCallback(() => settingsRef.current, [settingsRef]);
 
     const typingEnabled = typingEnabledLogic(words, showSummary);
-    const { capsLock } = useTypingListener(typingEnabled, setState, () => settingsRef.current);
+    const { capsLock } = useTypingListener(typingEnabled, setState, getSettings);
 
     const handleSummaryClose = () => handleSummaryLogic(onRestart);
 
     return {
         state,
         loading,
+        loadFailed,
         showSummary,
         activeWordIndex,
         activeLetterIndex,

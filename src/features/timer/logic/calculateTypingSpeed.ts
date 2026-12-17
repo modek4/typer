@@ -1,11 +1,14 @@
 import { TypingSpeedUnit, TypingSpeedInput } from "../../../types/TypingSpeedUnit";
 
+// Without a floor the first few keystrokes would show speeds in the hundreds.
+const MIN_ELAPSED_MS = 1000;
+
 export const calculateTypingSpeed = (
     unit: TypingSpeedUnit,
     { chars, elapsedMs }: TypingSpeedInput
 ): number => {
     if (elapsedMs <= 0) return 0;
-    const seconds = elapsedMs / 1000;
+    const seconds = Math.max(elapsedMs, MIN_ELAPSED_MS) / 1000;
     const minutes = seconds / 60;
     const hours = minutes / 60;
     switch (unit) {

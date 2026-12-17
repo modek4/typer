@@ -18,10 +18,6 @@ export class Letter {
     return new Letter(this.char, typed === expected ? "correct" : "incorrect");
   }
 
-  clone(): Letter {
-    return new Letter(this.char, this.status);
-  }
-
   get isError(): boolean {
     return this.status === "incorrect";
   }

@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { WordComponentProps } from "../../../classes/Word"
 import LetterComponent from "./Letter";
 
@@ -22,4 +23,5 @@ const WordComponent = ({
   );
 };
 
-export default WordComponent;
+// A keystroke changes one word, so the others must not re-render.
+export default memo(WordComponent);

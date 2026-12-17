@@ -25,8 +25,10 @@ export class Word {
     return this.letters.every((l) => l.status === "correct");
   }
 
-  clone(): Word {
-    return new Word(this.letters.map((l) => l.clone()));
+  withLetter(index: number, letter: Letter): Word {
+    const letters = [...this.letters];
+    letters[index] = letter;
+    return new Word(letters);
   }
 
   reset(): Word {

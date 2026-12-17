@@ -1,8 +1,7 @@
 import { TypingSpeedUnit } from "./TypingSpeedUnit";
 
-export type TypingMode = "time" | "words" | "file";
-export type HighlightMode = "letters" | "words" | "none";
-export type CaretStyle = "block" | "underline" | "bar";
+export const caretStyles = ["bar", "block", "underline"] as const;
+export type CaretStyle = (typeof caretStyles)[number];
 
 export const sentenceEndings = [".", "!", "?"];
 export const commas = [","];
@@ -26,7 +25,6 @@ export interface TypingSettings {
     numberInsertionRate: number;
     lengthRange: [number, number];
   };
-  mode: TypingMode;
   time: number;
   words: number;
   unit: TypingSpeedUnit;
@@ -43,10 +41,8 @@ export interface TypingSettings {
 
   font: {
     size: number;
-    family: string;
   };
 
-  highlight: HighlightMode;
   inverted: boolean;
   capslockWarning: boolean;
 
@@ -73,14 +69,12 @@ export const defaultTypingSettings: Readonly<TypingSettings> = {
     numberInsertionRate: 0.15,
     lengthRange: [1, 3],
   },
-  mode: "time",
   time: 15,
   words: 100,
   unit: "wpm",
   file: { name: "10k", language: "pl" },
   caret: { style: "bar", size: { height: 1.5, width: 2, offsetX: -0.1, offsetY: 0 }, color: "" },
-  font: { size: 2, family: "Times New Roman" },
-  highlight: "letters",
+  font: { size: 2 },
   inverted: false,
   capslockWarning: true,
   fastRestart: { enabled: true, key: "Escape" },

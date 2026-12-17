@@ -18,15 +18,15 @@ const CaretComponent = ({
   const caretColor = settings?.caret.color || "var(--text-color)";
   const caretHeight = settings?.caret.size.height || 1.5;
   const caretWidth = settings?.caret.size.width || 2;
+  const style = settings?.caret.style ?? "bar";
   return (
     <div
       ref={caretRef}
       className={`caret ${isTyping ? "caret-typing" : ""}`}
       style={{
-        width: `${caretWidth}px`,
-        height: `${caretHeight}em`,
-        backgroundColor: caretColor,
-        transition: "transform 100ms cubic-bezier(0.25, 0.1, 0.25, 1)",
+        height: style === "underline" ? `${caretWidth}px` : `${caretHeight}em`,
+        backgroundColor:
+          style === "block" ? `color-mix(in srgb, ${caretColor} 30%, transparent)` : caretColor,
       }}
     />
   );

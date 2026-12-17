@@ -1,4 +1,5 @@
 import WordComponent from "./Word";
+import LoadErrorComponent from "./LoadError";
 import TimerComponent from "../../timer/components/Timer";
 import SummaryComponent from "../../summary/components/Summary";
 import CaretComponent from "../../caret/components/Caret";
@@ -9,6 +10,7 @@ const TextsComponent = ({ settings, restartRef, onRestart, onChangeUnit }: Texts
   const {
     state,
     loading,
+    loadFailed,
     showSummary,
     activeWordIndex,
     activeLetterIndex,
@@ -22,6 +24,7 @@ const TextsComponent = ({ settings, restartRef, onRestart, onChangeUnit }: Texts
   } = useTexts({ settings, restartRef, onRestart });
 
   if (loading) return null;
+  if (loadFailed) return <LoadErrorComponent onRetry={onRestart} />;
 
   return (
     <>
@@ -48,8 +51,8 @@ const TextsComponent = ({ settings, restartRef, onRestart, onChangeUnit }: Texts
         {showSummary && (
           <SummaryComponent state={state} settings={settings} onClose={handleSummaryClose} />
         )}
-        {capsLock && (
-          <div className="fixed top-2 right-2 bg-(--incorrect-color) text-(--background-color) px-2! py-1! rounded-md shadow-md select-none">
+        {capsLock && settings.capslockWarning && (
+          <div className="fixed top-2 right-2 bg-(--incorrect-color) text-black px-2! py-1! rounded-md shadow-md select-none">
             Caps Lock
           </div>
         )}

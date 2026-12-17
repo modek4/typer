@@ -18,7 +18,7 @@ const CardComponent = ({ value, subvalue, icon, text, description }: CardCompone
       <div className="relative z-10 text-justify">
         <span className="block text-right font-semibold text-(--text-color)">{text}</span>
         <div className="flex items-center gap-2 mt-2">
-          <span className="text-(--primary-color) text-3xl font-bold leading-none text-ellipsis">
+          <span className="text-(--text-color) text-3xl font-bold leading-none text-ellipsis">
             <CountUp
               from={0}
               to={value}

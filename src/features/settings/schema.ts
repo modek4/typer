@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { TYPING_SPEED_UNITS } from "../../types/TypingSpeedUnit";
+import { caretStyles } from "../../types/TypingSettings";
 
 export const typingSettingsSchema = z.object({
   monkeyType: z.object({
@@ -19,7 +20,6 @@ export const typingSettingsSchema = z.object({
     lengthRange: z.tuple([z.number().int().positive(), z.number().int().positive()]),
   }),
 
-  mode: z.enum(["time", "words", "file"]),
   time: z.number().int().positive(),
   words: z.number().int().positive(),
   unit: z.enum(TYPING_SPEED_UNITS),
@@ -29,7 +29,7 @@ export const typingSettingsSchema = z.object({
   }),
 
   caret: z.object({
-    style: z.enum(["block", "underline", "bar"]),
+    style: z.enum(caretStyles),
     color: z.string(),
     size: z.object({
       height: z.number().positive(),
@@ -41,10 +41,8 @@ export const typingSettingsSchema = z.object({
 
   font: z.object({
     size: z.number().positive(),
-    family: z.string(),
   }),
 
-  highlight: z.enum(["letters", "words", "none"]),
   inverted: z.boolean(),
   capslockWarning: z.boolean(),
 

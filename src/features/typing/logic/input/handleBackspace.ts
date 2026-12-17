@@ -1,20 +1,19 @@
 import { TypeState } from "../../../../classes/Typing";
 
-const backspace = (state: TypeState, e: KeyboardEvent): TypeState => {
-  const { words, activeWordIndex, activeLetterIndex, charsTyped } = state;
+// charsTyped and errors stay untouched: a corrected mistake still lowers the accuracy.
+const backspace = (state: TypeState): TypeState => {
+  const { words, activeWordIndex, activeLetterIndex, correctChars } = state;
   const word = words[activeWordIndex];
-  if (!word) return state;
-  e.preventDefault();
-  if (activeLetterIndex === 0) return state;
+  if (!word || activeLetterIndex === 0) return state;
+  const index = activeLetterIndex - 1;
+  const removed = word.letters[index];
   const newWords = [...words];
-  const newWord = word.clone();
-  newWord.letters[activeLetterIndex - 1].reset();
-  newWords[activeWordIndex] = newWord;
+  newWords[activeWordIndex] = word.withLetter(index, removed.reset());
   return {
     ...state,
     words: newWords,
-    activeLetterIndex: activeLetterIndex - 1,
-    charsTyped: Math.max(0, charsTyped - 1),
+    activeLetterIndex: index,
+    correctChars: removed.status === "correct" ? correctChars - 1 : correctChars,
   };
 };
 

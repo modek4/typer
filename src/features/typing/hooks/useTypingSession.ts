@@ -1,18 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Typing, TypeState } from "../../../classes/Typing";
-import { loadWords } from "../texts/textLoader";
+import { loadPages } from "../texts/textLoader";
 import { TextsProps } from "../../../types/Texts";
-import { TypingSpeedUnit, TYPING_SPEED_UNITS } from "../../../types/TypingSpeedUnit";
-import { calculateTypingSpeed } from "../../timer/logic/calculateTypingSpeed";
+
+const TICK_MS = 250;
 
 export function useTypingSession({ settings, restartRef }: TextsProps) {
-  const [state, setState] = useState<TypeState>(Typing.initialState());
+  const [state, setState] = useState<TypeState>(Typing.initialState);
   const [runId, setRunId] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [showSummary, setShowSummary] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const settingsRef = useRef(settings);
-  const finishedRef = useRef(false);
-
 
   useEffect(() => {
     settingsRef.current = settings;
@@ -20,46 +18,25 @@ export function useTypingSession({ settings, restartRef }: TextsProps) {
 
   useEffect(() => {
     if (!restartRef) return;
-    restartRef.current = () => {
-      finishedRef.current = false;
-      setShowSummary(false);
-      setRunId((id) => id + 1)
-    };
+    restartRef.current = () => setRunId((id) => id + 1);
   }, [restartRef]);
 
-  const gameSettingsKey = useMemo(
-    () => ({
-      monkeyType: settings.monkeyType.enabled,
-      capitals: settings.capitals.enabled,
-      punctuation: settings.punctuation.enabled,
-      numbers: settings.numerical.enabled,
-      inverted: settings.inverted,
-      caret: settings.caret,
-      highlight: settings.highlight,
-    }),
-    [
-      settings.monkeyType.enabled,
-      settings.capitals.enabled,
-      settings.punctuation.enabled,
-      settings.numerical.enabled,
-      settings.inverted,
-      settings.caret,
-      settings.highlight,
-    ]
-  );
-
+  // Only settings that change the text may start a new run.
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    setLoadFailed(false);
+    setState(Typing.initialState());
 
-    loadWords(settingsRef.current)
-      .then((words) => {
+    loadPages(settingsRef.current)
+      .then(([words, ...upcomingPages]) => {
         if (cancelled) return;
-
-        setState({
-          ...Typing.initialState(),
-          words,
-        });
+        setState({ ...Typing.initialState(), words, upcomingPages });
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        console.error("LOADING WORDS FAILED", error);
+        setLoadFailed(true);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -68,65 +45,41 @@ export function useTypingSession({ settings, restartRef }: TextsProps) {
     return () => {
       cancelled = true;
     };
-  }, [gameSettingsKey, runId]);
+  }, [
+    settings.monkeyType.enabled,
+    settings.capitals.enabled,
+    settings.punctuation.enabled,
+    settings.numerical.enabled,
+    runId,
+  ]);
 
+  // Must not depend on anything a keystroke changes, otherwise typing resets the clock.
+  const { startedAt, finishedAt } = state;
   useEffect(() => {
-    if (!state.startedAt || finishedRef.current) return;
+    if (startedAt === null || finishedAt !== null) return;
+    const limitMs = settings.time * 1000;
 
-    const id = setInterval(() => {
-      const now = performance.now();
-      const elapsedMs = now - state.startedAt!;
-      const elapsedSec = elapsedMs / 1000;
+    const tick = setInterval(() => {
+      const elapsedMs = Math.min(performance.now() - startedAt, limitMs);
+      setState((s) => ({ ...s, elapsedMs: Math.max(s.elapsedMs, elapsedMs) }));
+    }, TICK_MS);
 
-      const accuracy =
-        state.charsTyped > 0
-          ? ((state.charsTyped - state.errors) / state.charsTyped) * 100
-          : 100;
+    const end = setTimeout(() => {
+      setState((s) => ({ ...s, elapsedMs: limitMs, finishedAt: startedAt + limitMs }));
+    }, Math.max(0, startedAt + limitMs - performance.now()));
 
-      const typingSpeeds = Object.fromEntries(
-        TYPING_SPEED_UNITS.map((u) => [
-          u,
-          Math.round(
-            calculateTypingSpeed(u, {
-              chars: state.charsTyped,
-              elapsedMs,
-            })
-          ),
-        ])
-      ) as Record<TypingSpeedUnit, number>;
-
-      if (elapsedSec >= settingsRef.current.time) {
-        finishedRef.current = true;
-        setShowSummary(true);
-
-        setState((s) => ({
-          ...s,
-          elapsedMs,
-          finishedAt: now,
-          accuracy: Math.round(accuracy * 100) / 100,
-          typingSpeeds,
-        }));
-
-        clearInterval(id);
-        return;
-      }
-
-      setState((s) => ({
-        ...s,
-        elapsedMs,
-        accuracy: Math.round(accuracy * 100) / 100,
-        typingSpeeds,
-      }));
-    }, 250);
-
-    return () => clearInterval(id);
-  }, [state.startedAt, state.charsTyped, state.errors]);
+    return () => {
+      clearInterval(tick);
+      clearTimeout(end);
+    };
+  }, [startedAt, finishedAt, settings.time]);
 
   return {
     state,
     setState,
     settingsRef,
     loading,
-    showSummary,
+    loadFailed,
+    showSummary: finishedAt !== null,
   };
 }

@@ -1,14 +1,9 @@
 import { TypingSettings, timeOptions } from "../../../types/TypingSettings";
 
+// Sends only the time: this runs after a delay, so a full settings copy could be stale.
 export const changeTime = (
     newIndex: number,
-    settings: TypingSettings,
     onChange: (changes: Partial<TypingSettings>) => void
 ) => {
-    const newTime = timeOptions[newIndex];
-
-    onChange({
-        ...settings,
-        time: newTime,
-    } as Partial<TypingSettings>);
+    onChange({ time: timeOptions[newIndex] });
 };

@@ -1,5 +1,6 @@
 import CheckboxComponent from "./Checkbox";
 import RangeComponent from "./RangeInput";
+import CaretStyleComponent from "./CaretStyle";
 import { defaultTypingSettings } from "../../../types/TypingSettings";
 import { createToggleSetting } from "../logic/createToggleSetting";
 import { changeTime } from "../logic/changeTime";
@@ -15,7 +16,7 @@ const SettingsComponent = ({
     <div className="flex flex-wrap items-center justify-start gap-4 p-5! min-w-100">
       <RangeComponent
         settings={settings.time}
-        onChange={(newIndex) => changeTime(newIndex, settings, onChange)}
+        onChange={(newIndex) => changeTime(newIndex, onChange)}
       />
       <hr className="w-full border-(--border-color)" />
       <CheckboxComponent
@@ -42,6 +43,16 @@ const SettingsComponent = ({
         text="Include numbers in the typing test"
         checked={settings.numerical.enabled}
         onChange={() => toggle("numerical")}
+      />
+      <CheckboxComponent
+        label="Caps Lock warning"
+        text="Show a warning when Caps Lock is on"
+        checked={settings.capslockWarning}
+        onChange={(capslockWarning) => onChange({ capslockWarning })}
+      />
+      <CaretStyleComponent
+        value={settings.caret.style}
+        onChange={(style) => onChange({ caret: { ...settings.caret, style } })}
       />
     </div>
   );

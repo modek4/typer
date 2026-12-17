@@ -1,15 +1,15 @@
-import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { TypeState } from "../../../classes/Typing";
 import { TypingSettings } from "../../../types/TypingSettings";
 import { isInputElementFocused, focusInputElement } from "../logic/input/inputElement";
 import { handleKeyEvent } from "../logic/input/handleKeyEvent";
+import { getKeyAction } from "../logic/input/getKeyAction";
 
 export const useTypingListener = (
   enabled: boolean,
   setState: Dispatch<SetStateAction<TypeState>>,
   getSettings: () => TypingSettings,
 ) => {
-  const lastInputTime = useRef(0);
   const [capsLock, setCapsLock] = useState(false);
 
   useEffect(() => {
@@ -19,7 +19,12 @@ export const useTypingListener = (
       if (!isInputElementFocused()) focusInputElement(true);
 
       setCapsLock(e.getModifierState("CapsLock"));
-      lastInputTime.current = performance.now();
+
+      const action = getKeyAction(e);
+      if (!action) return;
+      e.preventDefault();
+      // Holding a key down should only repeat for deleting.
+      if (e.repeat && action !== "backspace") return;
 
       setState((prev) => handleKeyEvent(e, prev, getSettings()));
     };
@@ -28,5 +33,5 @@ export const useTypingListener = (
     return () => window.removeEventListener("keydown", handler);
   }, [enabled, setState, getSettings]);
 
-  return { lastInputTime, capsLock };
+  return { capsLock };
 };

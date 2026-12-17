@@ -9,6 +9,7 @@ html.theme-light {
   --pending-color: #8a8a8a;
   --highlight-color: #d3d3d3;
   --surface-background: #f1f1ee;
+  --accent-color: #2f7d32;
   --surface-hover: #e6e6e6;
 }
 
@@ -21,6 +22,7 @@ html.theme-dark {
   --pending-color: #c0c0c0;
   --highlight-color: #333533;
   --surface-background: #222121;
+  --accent-color: #4bb543;
   --surface-hover: #313131;
 }
 
@@ -49,15 +51,12 @@ html {
 
 .letter.correct {
   color: var(--correct-color);
-  transition: color 0.05s;
 }
 .letter.incorrect {
   color: var(--incorrect-color);
-  transition: color 0.05s;
 }
 .letter.pending {
   color: var(--pending-color);
-  transition: color 0.05s;
 }
 
 .about {

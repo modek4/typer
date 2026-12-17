@@ -10,6 +10,7 @@ export const useRangeInput = ({
     const [index, setIndex] = useState(initialIndex >= 0 ? initialIndex : 0);
 
     useEffect(() => {
+        if (timeOptions[index] === settings) return;
         const timeout = setTimeout(() => {
             onChange(index);
         }, 500);

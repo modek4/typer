@@ -1,9 +1,9 @@
 import { applyModifiers } from "./applyModifiers";
 import { sentenceEndings, TypingSettings } from "../../../types/TypingSettings";
 
-export const prepereWords = (words: string[], settings: TypingSettings): string[] => {
+export const prepereWords = (words: string[], settings: TypingSettings, count: number): string[] => {
     const shuffled = [...words].sort(() => Math.random() - 0.5);
-    const sliced = shuffled.slice(0, settings.words);
+    const sliced = shuffled.slice(0, count);
     let isSentenceStart = true;
     return sliced.map((raw, index) => {
         const modified = applyModifiers(raw, settings, {

@@ -1,15 +1,14 @@
 import CardComponent from "./Card";
 import { SummaryComponentProps } from "../../../types/Summary";
 import { TypingSpeedAbbreviations } from "../../../types/TypingSpeedUnit";
+import { calculateAccuracy } from "../../timer/logic/calculateAccuracy";
+import { calculateTypingSpeed } from "../../timer/logic/calculateTypingSpeed";
 import { VscSymbolString, VscCheck, VscError, VscRocket } from "react-icons/vsc";
 
 const SummaryComponent = ({ state, settings, onClose }: SummaryComponentProps) => {
-  const charsTyped = state.charsTyped ?? 0;
-  const errors = state.errors ?? 0;
-  const accuracy = charsTyped > 0 ? ((charsTyped - errors) / charsTyped) * 100 : 100;
-  const accuracyRounded = Math.round(accuracy * 100) / 100;
+  const { charsTyped, correctChars, errors, elapsedMs } = state;
   const unit = settings.unit || "wpm";
-  const typingSpeeds = state.typingSpeeds || {};
+  const speed = Math.round(calculateTypingSpeed(unit, { chars: correctChars, elapsedMs }));
   const typingSpeedAbbreviation = TypingSpeedAbbreviations[unit];
 
   return (
@@ -24,7 +23,7 @@ const SummaryComponent = ({ state, settings, onClose }: SummaryComponentProps) =
             description="Characters Typed"
           />
           <CardComponent
-            value={accuracyRounded}
+            value={calculateAccuracy(charsTyped, errors)}
             subvalue="%"
             icon={<VscCheck />}
             text="Accuracy"
@@ -37,7 +36,7 @@ const SummaryComponent = ({ state, settings, onClose }: SummaryComponentProps) =
             description="Errors Made"
           />
           <CardComponent
-            value={typingSpeeds[unit] || 0}
+            value={speed}
             icon={<VscRocket />}
             text={`Speed (${unit.toUpperCase()})`}
             description={typingSpeedAbbreviation}
@@ -46,7 +45,7 @@ const SummaryComponent = ({ state, settings, onClose }: SummaryComponentProps) =
 
         <button
           onClick={onClose}
-          className="mt-4 w-full rounded bg-(--accent-color) py-2 cursor-pointer text-(--background-color) font-semibold hover:brightness-90 transition">
+          className="mt-4! w-full text-base rounded bg-(--accent-color) py-2! cursor-pointer text-(--bg-color) font-semibold hover:brightness-90 transition">
           Close
         </button>
       </div>
